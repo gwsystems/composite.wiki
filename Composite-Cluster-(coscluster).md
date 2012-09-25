@@ -1,0 +1,48 @@
+# Building a Kernel on coscluster
+* Grab the source of 2.6.36: `wget http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.36.tar.gz`
+* You're going to make a .deb of the kernel images, so make sure you have the following installed:
+    
+    * `sudo apt-get install fakeroot kernel-wedge build-essential makedumpfile kernel-package libncurses5 libncurses5-dev`
+
+
+
+* If you don't know if you have all the dependencies for this version of the kernel (you probably already do, I **DID NOT** have to do this step):
+    
+    `sudo apt-get build-dep --no-install-recommends linux-image-$(uname -r)`
+
+* Assuming that you're using the dot_config file from the Composite repo, you'll need to make sure the kernel config contains the drivers you're going to need (DOUBLE CHECK YOUR NETWORK CARD MODEL AND THAT THE DRIVERS FOR IT ARE GOING TO BE INSTALLED): 
+    
+    `$ cp dot_config-linux-2.6.36.config.old .config`
+    `$ make menuconfig`
+    `$ #...check that your appropriate drivers will be built`
+* Set your concurrency level: 
+    `$ export CONCURRENCY_LEVEL=N`, where N is approximately your number of processor cores + 1
+
+* Now you're going to actually build the kernel:
+    
+    `$ make-kpkg clean`
+
+    `$ fakeroot make-kpkg --initrd --append-to-version=-some-string-here kernel-image kernel-headers` where `-some-string-here` is probably something like `-composite3` or `-composite<Some_version_number>`
+    
+* ...wait a while.
+
+* `$ cd ..`
+
+* Install your .debs:
+
+    `$ sudo dpkg -i linux-image-2.6.36<some_version_string_here>10.00.Custom_amd64.deb`
+    `$ sudo dpkg -i linux-headers-2.6.36<some_version_string_here>10.00.Custom_amd64.deb`
+
+* And finally, MAKE SURE you install an initramfs:
+
+    `$ sudo update-initramfs -c -k 2.6.36-<your_composite_version_string>` 
+    
+    Use the version string is the same as the argument `--append-to-version=<some_string_here>` when you built the kernel.
+
+* `$ sudo update-grub`
+
+* Now reboot and hope that nothing broke!
+
+
+
+
