@@ -1,4 +1,5 @@
-# Building a Kernel on coscluster
+# Building a Kernel on coscluster #
+
 * Grab the source of 2.6.36: `wget http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.36.tar.gz`
 * You're going to make a .deb of the kernel images, so make sure you have the following installed:
     
