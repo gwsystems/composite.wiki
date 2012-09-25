@@ -37,7 +37,7 @@
 
     `$ sudo update-initramfs -c -k 2.6.36-<your_composite_version_string>` 
     
-    Use the version string is the same as the argument `--append-to-version=<some_string_here>` when you built the kernel.
+    where your version string is the same as the argument `--append-to-version=<some_string_here>` when you built the kernel.
 
 * `$ sudo update-grub`
 
