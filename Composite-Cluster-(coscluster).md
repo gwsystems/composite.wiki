@@ -1,4 +1,3 @@
-
 ### Building a Kernel on coscluster
 
 * Grab the source of 2.6.36: `wget http://www.kernel.org/pub/linux/kernel/v2.6/linux-2.6.36.tar.gz`
@@ -32,8 +31,8 @@
 
 * Install your .debs:
 
-    `$ sudo dpkg -i linux-image-2.6.36<some_version_string_here>10.00.Custom_amd64.deb`
-    `$ sudo dpkg -i linux-headers-2.6.36<some_version_string_here>10.00.Custom_amd64.deb`
+    `$ sudo dpkg -i linux-image-2.6.36<some_version_string_here>10.00.Custom_i386.deb`
+    `$ sudo dpkg -i linux-headers-2.6.36<some_version_string_here>10.00.Custom_i386.deb`
 
 * And finally, MAKE SURE you install an initramfs:
 
