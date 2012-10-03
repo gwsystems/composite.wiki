@@ -44,6 +44,8 @@
 
 * Now reboot and hope that nothing broke!
 
+### Building Composite on Coscluster (work-in-progress)
 
+You may also have some other dependencies that you need to install. I'll list them out here. The way to install them on coscluster is `sudo apt-get install <name_of_dependency>`.
 
-
+* `binutils-dev`
