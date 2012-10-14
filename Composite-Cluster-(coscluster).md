@@ -24,7 +24,7 @@ There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is t
 Node Power Control
 ------------------
 
-The power control for each node can be accessed via `ssh`.  The power control can be accessed at the IP address of the node (retrieved using e.g. `ifconfig` on the node or `cat /etc/hosts` on the head) plus 50.
+The power control for each node can be accessed via `ssh` from within the cluster.  The power control can be accessed at the IP address of the node (retrieved using e.g. `ifconfig` on the node or `cat /etc/hosts` on the head) plus 50.
 
 ## Building a Kernel on coscluster
 
