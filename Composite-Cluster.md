@@ -5,7 +5,7 @@ Note that in the below, I am not publishing the name or IP of the cluster.  Plea
 
 There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is the head node, and everyone should have an account on there.  The other nodes are assigned to researchers as follows:
 
-* `composite1` - **Qi**. Large machine for multicore scalability experiments.  
+* `composite1` - **Qi.  John, Yang in coordination with Qi**. Large machine for multicore scalability experiments.  
 
 * `composite2` - **John, Yang**.  Medium machine for some multicore scalability experiments.  
 
