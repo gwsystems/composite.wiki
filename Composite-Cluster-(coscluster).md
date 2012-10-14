@@ -5,19 +5,19 @@ Note that in the below, I am not publishing the name or IP of the cluster.  Plea
 
 There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is the head node, and everyone should have an account on there.  The other nodes are assigned to researchers as follows:
 
-* `composite1` - Large machine for multicore scalability experiments.  **Qi**.
+* `composite1` - **Qi**. Large machine for multicore scalability experiments.  
 
-* `composite2` - Medium machine for some multicore scalability experiments.  **John**.
+* `composite2` - **John**.  Medium machine for some multicore scalability experiments.  
 
-* `composite3` - Unassigned.
+* `composite3` - **Jakob**.
 
 * `composite4` - Unassigned.
 
-* `composite5` - Unassigned.
+* `composite5` - **John**.
 
 * `composite6` - Unassigned.
 
-* `composite7` - Unassigned.
+* `composite7` - Workload generation.  This machine is reserved for a generator of web traffic to other nodes.
 
 * `composite8` - Head node.  Do **not** use this for anything.  It is there to tunnel through to the other nodes.
 
@@ -26,7 +26,7 @@ Node Power Control
 
 The power control for each node can be accessed via `ssh`.  The power control can be accessed at the IP address of the node (retrieved using e.g. `ifconfig` on the node or `cat /etc/hosts` on the head) plus 50.
 
-### Building a Kernel on coscluster
+## Building a Kernel on coscluster
 
 Note that you will probably **not** need to do this.  John was nice enough to already set up all of the nodes with patched kernels.  You only need to do this if you make Linux kernel changes.
 
