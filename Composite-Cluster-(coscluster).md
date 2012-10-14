@@ -7,7 +7,7 @@ There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is t
 
 * `composite1` - **Qi**. Large machine for multicore scalability experiments.  
 
-* `composite2` - **John**.  Medium machine for some multicore scalability experiments.  
+* `composite2` - **John, Yang**.  Medium machine for some multicore scalability experiments.  
 
 * `composite3` - **Jakob**.
 
@@ -17,7 +17,7 @@ There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is t
 
 * `composite6` - Unassigned.
 
-* `composite7` - Workload generation.  This machine is reserved for a generator of web traffic to other nodes.
+* `composite7` - Workload generation.  This machine is reserved for a generator of web traffic to other nodes.  In some cases, we'll need more than one node for workload generation.  In these cases, coordinate with others to get more nodes.
 
 * `composite8` - Head node.  Do **not** use this for anything.  It is there to tunnel through to the other nodes.
 
