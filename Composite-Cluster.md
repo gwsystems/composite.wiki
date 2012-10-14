@@ -26,6 +26,10 @@ Node Power Control
 
 The power control for each node can be accessed via `ssh` from within the cluster.  The power control can be accessed at the IP address of the node (retrieved using e.g. `ifconfig` on the node or `cat /etc/hosts` on the head) plus 50.
 
+* `ssh root@pduip`
+* `$ cd system1`
+* `$ reset`
+
 ## Building a Kernel on coscluster
 
 Note that you will probably **not** need to do this.  John was nice enough to already set up all of the nodes with patched kernels.  You only need to do this if you make Linux kernel changes.
