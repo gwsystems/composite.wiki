@@ -11,7 +11,7 @@ There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is t
 
 * `composite3` - **Jakob**.
 
-* `composite4` - Unassigned.
+* `composite4` - **Yang**.
 
 * `composite5` - **John**.
 
