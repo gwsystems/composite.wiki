@@ -45,6 +45,11 @@ Note that you will probably **not** need to do this.  John was nice enough to al
     
     `sudo apt-get build-dep --no-install-recommends linux-image-$(uname -r)`
 
+* Make sure that you've patched the kernel with the appropriate patch from the Composite repo:
+
+    `wget https://raw.github.com/gparmer/Composite/master/src/platform/linux/patch/linux-2.6.36-cos.patch`
+    `patch -p1 < linux-2.6.36-cos.patch`
+
 * Assuming that you're using the dot_config file from the Composite repo, you'll need to make sure the kernel config contains the drivers you're going to need (DOUBLE CHECK YOUR NETWORK CARD MODEL AND THAT THE DRIVERS FOR IT ARE GOING TO BE INSTALLED): 
     
     `$ cp dot_config-linux-2.6.36.config.old .config`
