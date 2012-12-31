@@ -1,29 +1,58 @@
+Welcome to the ccv wiki!
+
 # Intro
-This is a modified version of libccv which can be compiled with dietlibc-0.29.<br />
-In current version, only bbfdetect is comfirmed working correctly.<br />
+This is a modified version of libccv which can be compiled with dietlibc-0.29.
+
+In current version, only bbfdetect is comfirmed working correctly.
+
 This version is forked from the unstable branch of ccv.
 
-You can get the source and more information here: https://github.com/patriot7/ccv
-
 # Compile
-1. // get the code<br />
-   $ cd ~/research<br />
-   $ git clone git://github.com/patriot7/ccv.git<br />
+1. // get the code  
+    $ cd ~/research  
+    $ git clone git://github.com/patriot7/ccv.git
 
-2. // build the library<br />
-   $ cd ./ccv/lib<br />
-   // as the configuration has been included in the modified version, we can skip the config step<br />
-   $ make<br />
+2. // build the library  
+    $ cd ./ccv/lib  
+    // as the configuration has been included in the modified version, we can skip the config step  
+    $ make
 
-3. // now we only have bbfdetect works so we just need to build<br />
-   $ cd ../bin<br />
-   $ make bbfdetect<br />
+3. // now we only have bbfdetect works so we just need to build  
+    $ cd ../bin  
+    $ make bbfdetect
 
 # Run
-4. // run the progarm ./bbfdetect <Your Image contains Faces> ../samples/face | ./bbfdraw.rb <Your Image contains Faces> output.png<br />
-   // as libpng and libjpeg was not compiled in the lib, now we can only process BMP files, for example, we have included an example photo.bmp in bin/<br />
-   $  ./bbfdetect.bin ./photo.bmp ../samples/face | ./bbfdraw.rb ./photo.bmp output.png<br />
-   // the ruby script will circle out the faces in the output.png<br />
+1. // run the progarm ./bbfdetect <Your Image contains Faces> ../samples/face | ./bbfdraw.rb <Your Image contains Faces> output.png
 
-# strace output
-https://github.com/patriot7/ccv/blob/unstable/bin/starce.output
+   // as libpng and libjpeg was not compiled in the lib, now we can only process BMP files, for example, we have included an example photo.bmp in bin/
+
+    $./bbfdetect.bin ./photo.bmp ../samples/face | ./bbfdraw.rb ./photo.bmp output.png
+
+    // the ruby script will circle out the faces in the output.png<br />
+
+# Known Issues
+** A result of test cases can be found in resluts**
+
+- commentted the complex.h in lib/ccv_numeric.c  
+- have two global variables in ccv_memory.c "not _thread"  
+- the path to diet program need to be manually changed in config.mk  
+- casted several math functions. more details could be found in lib/ccv_math.h
+
+# Updates
+2012-12-30
+
+- added a work-to-be-done page on wiki
+
+2012-12-24
+
+- clean the modifications
+
+- generated new patch files
+
+- replace the test picture for the face detection program(bbfdetect)
+
+- reformatted the wikipage 
+
+2012-11-20
+
+- update to the latest unstable branch from liuliu/cvv
