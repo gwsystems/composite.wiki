@@ -38,6 +38,34 @@ This version is forked from the unstable branch of ccv.
 - the path to diet program need to be manually changed in config.mk  
 - casted several math functions. more details could be found in lib/ccv_math.h
 
+#About
+Currently we are working on the face detection part of libccv
+
+We are trying to partly port libccv to Composite OS to make the face detection program works (bin/bbfdetect)
+
+#Syscalls List
+
+
+open
+
+old_mmap
+
+fstat
+
+read
+
+close
+
+munmap
+
+lseek
+
+gettimeofday
+
+mremap
+
+write
+
 # Updates
 2012-12-30
 
