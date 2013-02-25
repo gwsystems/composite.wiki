@@ -9,6 +9,8 @@ PERCPU(type, name) //defines a cache-aligned per cpu variable, which can be a st
 
 PERCPU_ATTR(attr, type, name) // with attribute
 
+for definition of external variables, please see PERCPU_DECL and PERCPU_EXTERN in src/kernel/include/shared/cos_types.h for details.
+
 
 **reference**:
 
@@ -16,16 +18,9 @@ PERCPU_GET(name) // returns the address of the variable on the current cpu
 
 PERCPU_GET_TARGET(name, target) // returns the address of the variable on the TARGET cpu. It touches remote data so involves cache migration, which isn't free and could limit scalability.
 
-definition of external variables: (in multiple source files)
-
-PERCPU_DECL: define the variable
-
-PERCPU_EXTERN: declare in extern files
-
-Please check src/kernel/include/shared/cos_types.h for details.
 
 
-a simple **example**: 
+**example**: 
 
 struct test {
 	int a,b;
