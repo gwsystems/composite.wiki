@@ -2,13 +2,15 @@ PERCPU marco usage:
 
 (both in user and kernel)
 
-definition: 
+
+**definition**: 
 
 PERCPU(type, name) //defines a cache-aligned per cpu variable, which can be a structure
 
 PERCPU_ATTR(attr, type, name) // with attribute
 
-reference:
+
+**reference**:
 
 PERCPU_GET(name) // returns the address of the variable on the current cpu
 
@@ -22,7 +24,8 @@ PERCPU_EXTERN: declare in extern files
 
 Please check src/kernel/include/shared/cos_types.h for details.
 
-a simple example: 
+
+a simple **example**: 
 
 struct test {
 	int a,b;
