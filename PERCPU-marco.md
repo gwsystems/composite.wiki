@@ -20,7 +20,8 @@ a simple example:
 
 struct test {
 	int a,b;
-}
+};
+
 PERCPU(struct test, percpu_var);
  
 int access_test() {
