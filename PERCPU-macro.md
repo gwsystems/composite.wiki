@@ -1,4 +1,4 @@
-PERCPU marco usage:
+PERCPU macro usage:
 
 (both in user and kernel)
 
@@ -21,7 +21,7 @@ PERCPU_GET_TARGET(name, target) // returns the address of the variable on the TA
 
 
 **example**: 
-
+```
 struct test {
 	int a,b;
 };
@@ -37,3 +37,4 @@ int access_test() {
     ptr->b = 2;
 
 }
+```
