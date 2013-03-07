@@ -45,28 +45,13 @@ We are trying to partly port libccv to Composite OS to make the face detection p
 
 #Syscalls List
 
-
-open
-
-old_mmap
-
-fstat
-
-read
-
-close
-
-munmap
-
-lseek
-
-gettimeofday
-
-mremap
-
-write
+[Please refer here for latest version](https://github.com/patriot7/ccv/blob/master/bin/syscalls)
 
 # Updates
+2013-03-07
+
+- updated the syscall list
+
 2012-12-30
 
 - added a work-to-be-done page on wiki
