@@ -15,7 +15,7 @@ There are 8 cluster nodes, `composite1` through `composite8`.  `composite8` is t
 
 * `composite5` - **John**.
 
-* `composite6` - Unassigned.
+* `composite6` - **Andrew**.
 
 * `composite7` - Workload generation.  This machine is reserved for a generator of web traffic to other nodes.  In some cases, we'll need more than one node for workload generation.  In these cases, coordinate with others to get more nodes.
 
