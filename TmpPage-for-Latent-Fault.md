@@ -54,7 +54,7 @@ This basically defines the overhead of the log processing, including the latent 
  + etc 
 
 ## response time analysis (need some update....)
-<img src="http://latex.codecogs.com/png.latex?\fn_jvn&space;\large&space;\large&space;R^{i&plus;1}=c_i&plus;\sum_{j&space;\le&space;i}&space;\lceil&space;\frac{R^i}{p_j}&space;\rceil&space;c_j&plus;&space;\lceil&space;\frac{R^i}{p_m}&space;\rceil&space;c_m&space;&plus;&space;\sum_{j \le i}rexe_{j}(t_{lf},&space;p_m,&space;evt\_s_{i})" title="\large \large R^{i+1}=c_i+\sum_{j \le i} \lceil \frac{R^i}{p_j} \rceil c_j+ \lceil \frac{R^i}{p_m} \rceil c_m + \sum_{j \le i}rexe_{j}(t_{lf}, p_m, evt\_s_{i})" />
+<img src="http://latex.codecogs.com/png.latex?\fn_jvn&space;\large&space;\large&space;R^{i&plus;1}=c_i&plus;\sum_{j&space;\le&space;i}&space;\lceil&space;\frac{R^i}{p_j}&space;\rceil&space;c_j&plus;&space;\lceil&space;\frac{R^i}{p_m}&space;\rceil&space;c_m&space;&plus;&space;\sum_{j \le i}rexe_{j}(t_{lf},&space;p_m,&space;evt\_s_{j})" title="\large \large R^{i+1}=c_i+\sum_{j \le i} \lceil \frac{R^i}{p_j} \rceil c_j+ \lceil \frac{R^i}{p_m} \rceil c_m + \sum_{j \le i}rexe_{j}(t_{lf}, p_m, evt\_s_{j})" />
 
 RTA should also consider both the monitored task set and the monitor thread. B and p_{m} will be the variable to be decided by RTA and the goal is to not miss task's deadline.
 
