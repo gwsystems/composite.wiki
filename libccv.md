@@ -1,80 +1,51 @@
 Welcome to the ccv wiki!
 
 # Intro
-This is a modified version of libccv which can be compiled with dietlibc-0.29.
+A modified version of libccv which adopt cbufp and torrent interface in Composite.
 
-In current version, only bbfdetect is comfirmed working correctly.
+# Latest Version
+As cos_ccv is still under development, some code haven't been merged into master branch, latest code can be found at https://github.com/patriot7/Composite.git
 
-This version is forked from the unstable branch of ccv.
+# Usage
+Currently there are three components available:
 
-# Compile
-1. // get the code  
-    $ cd ~/research  
-    $ git clone git://github.com/patriot7/ccv.git
+ccv_rs.o - image resample
 
-2. // build the library  
-    $ cd ./ccv/lib  
-    // as the configuration has been included in the modified version, we can skip the config step  
-    $ make
+ccv_fd.o - face detect
 
-3. // now we only have bbfdetect works so we just need to build  
-    $ cd ../bin  
-    $ make bbfdetect
+ccv_ed.o - edge detect
 
-# Run
-1. // run the progarm ./bbfdetect <Your Image contains Faces> ../samples/face | ./bbfdraw.rb <Your Image contains Faces> output.png
+Following example shows the basic usage of ccv torrents:
 
-   // as libpng and libjpeg was not compiled in the lib, now we can only process BMP files, for example, we have included an example photo.bmp in bin/
+`#include <torrent.h>`
+`#include "../../../lib/libccv/cbuf_ccv.h"`
 
-    $./bbfdetect.bin ./photo.bmp ../samples/face | ./bbfdraw.rb ./photo.bmp output.png
+`/* Create a ccv torrent for resampling */`
 
-    // the ruby script will circle out the faces in the output.png<br />
+`td = tsplit(cos_spd_id(), td_root, "5", strlen("5"), TOR_ALL, evtid);`
 
-# Known Issues
-** A result of test cases can be found in resluts**
+`/* Read input image */`
 
-- commentted the complex.h in lib/ccv_numeric.c  
-- have two global variables in ccv_memory.c "not _thread"  
-- the path to diet program need to be manually changed in config.mk  
-- casted several math functions. more details could be found in lib/ccv_math.h
+`ccv_dense_matrix_t *input = NULL;`
 
-#About
-Currently we are working on the face detection part of libccv
+`ccv_read("photo.bmp", &ccv_mat_input, CCV_IO_ANY_FILE | CCV_IO_GRAY);`
 
-We are trying to partly port libccv to Composite OS to make the face detection program works (bin/bbfdetect)
+`/* Use the helper function to construct a cbufp matrix from original ccv_matrix */`
 
-#Syscalls List
+`cbuf_matrix_t *cbuf_mat = ccv2cbufmat(ccv_mat_input);`
 
-[Please refer here for latest version](https://github.com/patriot7/ccv/blob/master/results/syscall_count)
+`/* send the cbufp_matrix to the torrent you just created to process */`
 
-# Updates
+`cbufp_send(cbuf_mat->cbid);`
 
-2013-04-02
+`twritep(cos_spd_id(), td, cbuf_mat->cbid, cbuf_mat->size);`
 
-- updated to the latest version from upstream
+Thanks to the universal of torrent interface, the usage of ccv torrents are almost identical.
 
-- updated the syscall_count
+The only thing to notice is the parameter argument of tsplit.
 
-- add mmap related syscall statistics
+ccv_rs: how many times the image to be downsampled.
 
-2013-03-07
+ccv_fd: the name of the directory which includes the casade files for face detection
 
-- updated the syscall list
-
-2012-12-30
-
-- added a work-to-be-done page on wiki
-
-2012-12-24
-
-- clean the modifications
-
-- generated new patch files
-
-- replace the test picture for the face detection program(bbfdetect)
-
-- reformatted the wikipage 
-
-2012-11-20
-
-- update to the latest unstable branch from liuliu/cvv
+ccv_ed: the threhold of the edge detection
