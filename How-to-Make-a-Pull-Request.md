@@ -35,7 +35,8 @@ will first `git pull upstream <branch>` where `<branch>` is the branch
 you're working in, either ppos or master. This will produce a new local
 branch, `upstream/<branch>`. From here, we want to deal with merge
 conflicts locally by merging `upstream/<branch>` to `<branch>`. The
-command to do this is `git merge upstream/<branch>`. Either it will
+command to do this is `git merge upstream/<branch>`, assuming you're 
+already in your local branch. Either it will
 cleanly merge or you will have merge conflicts; if you have merge
 conflicts, [FIX
 THEM!!!](http://dont-be-afraid-to-commit.readthedocs.org/en/latest/git/conflicts.html) Otherwise, you're now ready to submit your pull
@@ -54,6 +55,10 @@ request!
  * `git log -p`
 * Show recent commits, most recent on top, without full difs
  * `git log`
+* Generate diff info
+ * `git diff`
+* Create diff information between commits
+ * `git diff --stat`
 * Create new branch from current working branch
  * `git checkout -b <new branch>`
 * Delete a branch
