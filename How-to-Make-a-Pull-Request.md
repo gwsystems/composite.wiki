@@ -1,4 +1,4 @@
-# ...So ya Want to Submit a Pull Request...
+# So ya Want to Submit a Pull Request
 
 Before trying to submit a pull request, ensure you're working in the
 correct branch:
