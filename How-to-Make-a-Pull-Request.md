@@ -16,8 +16,9 @@ First and foremost, it is recommended that you commit your changes in a
 manor that reflects the logical steps you made during your revisions.
 For example: If you made changes to kernel/capinv.c then
 kernel/thread.c then platform/i386/kernel.c, you would want to `git add
-<filename(s)>` and `git commit -m <descriptive comment>` for each group
-of distinct logical changes made. You can have a series of rolling
+<filename(s)>` and `git commit` for each group
+of distinct logical changes made. Be sure to add a comment that gives an
+accurate description of the changes made. You can have a series of rolling
 commits locally before pushing.
 
 Once you've tracked your changes locally, you can push to your origin
