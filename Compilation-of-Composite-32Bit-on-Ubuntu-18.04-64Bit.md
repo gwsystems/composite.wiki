@@ -86,8 +86,8 @@ CXXFLAGS+=-fno-pie
 endif
 ```
 
-In `src/components/lib/Makefile`, add `quiescence` option to `configure` at line #63. 
-I've used `real_time`:
+In `src/components/lib/Makefile`, add `quiescence` option to `configure` at line #63 **only if you're up-to-date with `ps` repository**.
+**I've used `real_time`, I don't know the details as to how this affects any current composite code, I'd think it won't**:
 ```
 cd ps; ./configure cos x86 real_time; cd ..; make -C ps config ; make -C ps all
 ```
